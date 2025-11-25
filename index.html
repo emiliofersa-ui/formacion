@@ -1,47 +1,538 @@
-Actúa como un Desarrollador Web Senior especializado en eLearning y Metrología Industrial. Tu objetivo es crear un curso interactivo en un SOLO archivo HTML (con CSS y JS incrustados) para la formación interna de inspectores de calidad de rodamientos.
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formación Técnica: Metrología de Superficies y Perfiles</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+    <style>
+        :root {
+            --primary-color: #0056b3; /* Azul Industrial */
+            --secondary-color: #e9ecef;
+            --accent-color: #28a745; /* Verde Aprobado */
+            --danger-color: #dc3545; /* Rojo Fallo */
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
 
-Diseño Visual:
-- Estilo "Industrial Dashboard": Usa tonos grises oscuros, azules técnicos y blancos para el texto. Similar a la interfaz del software "Taylor Hobson Ultra".
-- Tipografía limpia (sans-serif) y contenedores con bordes suaves.
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
 
-ESTRUCTURA DEL CURSO (MÓDULO 1: CALIDAD SUPERFICIAL):
+        /* Layout */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
-Usa la etiqueta <details> para crear 3 secciones desplegables.
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
 
-SECCIÓN 1: FUNDAMENTOS DEL RECTIFICADO Y RUGOSIDAD
-- Explica brevemente la diferencia entre Superficie Real vs. Superficie Geométrica.
-- Define con rigor (usando formato LaTeX para fórmulas matemáticas):
-  * Ra (Rugosidad Media): El estándar, pero advierte que no distingue entre picos y valles.
-  * Rz (Profundidad media): Vital para vosotros. Explica que es la media de las 5 alturas pico-valle consecutivas (Z1 a Z5).
-  * Rt y Rmax: Para detección de defectos puntuales.
-- Inserta una tabla comparativa: "Ra vs Rz: Cuándo usar cuál".
+        header h1 { margin: 0; font-size: 1.8rem; }
+        header p { margin: 5px 0 0; opacity: 0.9; font-size: 0.9rem; }
 
-SECCIÓN 2: OPERATIVA TAYLOR HOBSON (Procedimiento IME-09)
-- Crea una "Checklist Interactiva" (checkboxes HTML) para el inicio de turno:
-  1. Limpieza de bola y punta del palpador.
-  2. Calibración con bola patrón.
-  3. VERIFICACIÓN CRÍTICA: El valor Pt resultante debe ser < 0.25 µm. (Resalta esto en rojo).
-- Tabla de Configuración Estándar (Hard-coded según normas internas):
-  * Filtro: Gauss
-  * Cut-off Pista (Raceway): 0.8 mm
-  * Cut-off Pestaña (Flange): 0.08 mm
-  * Ancho de banda: 300:1
-  * Extensión de datos: 6 * Cut-off.
-- Explica cómo realizar la medición: "Hacer cero", medir la longitud total y descartar los gárgaros (zonas de caída) al analizar.
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-top: -20px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
 
-SECCIÓN 3: INTERPRETACIÓN DE GRÁFICAS Y DEFECTOS
-- Crea una galería de "Defectos Comunes en Perfilometría" (Usa placeholders de imagen [IMG] con descripciones alt detalladas):
-  * Defecto 1: "Aserrado" (Perfil con ruido de alta frecuencia excesivo).
-  * Defecto 2: "Golpes o Marcas de Patín" (Picos abruptos aislados).
-  * Defecto 3: "Retalón" (Saliente al final de la pista).
-  * Defecto 4: "Descentrado" (La gráfica forma un arco excesivo, requiere re-centrar la pieza).
-- Explica el criterio de aceptación: El perfil debe ser uniforme y estar dentro de las tolerancias Ra/Rz especificadas en el plano.
+        .tab-button {
+            padding: 15px 25px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
 
-EVALUACIÓN FINAL (Script JS):
-- Crea un cuestionario de 3 preguntas al final.
-- Pregunta 1: ¿Cuál es el Cut-off estándar para una pista de rodadura? (R: 0.8 mm).
-- Pregunta 2: Si al calibrar obtienes un Pt de 0.40 µm, ¿qué debes hacer? (R: Limpiar y repetir, está fuera de tolerancia >0.25).
-- Pregunta 3: ¿Qué parámetro detecta mejor un rasguño profundo aislado? (R: Rt o Rmax, ya que Ra lo promedia).
-- El cuestionario debe mostrar "¡Correcto!" en verde o "Incorrecto, revisa la Sección X" en rojo inmediatamente al pulsar "Enviar".
+        .tab-button:hover { background-color: #f8f9fa; color: var(--primary-color); }
+        .tab-button.active { color: var(--primary-color); border-bottom: 3px solid var(--primary-color); }
 
-Genera ahora el código HTML5 completo y funcional.
+        /* Content Sections */
+        .module {
+            display: none;
+            background: var(--card-bg);
+            padding: 30px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s;
+        }
+
+        .module.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 10px; margin-top: 0; }
+        h3 { color: #444; margin-top: 25px; }
+
+        /* Technical Boxes */
+        .tech-box {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            color: #856404;
+            margin: 15px 0;
+        }
+
+        .critical-box {
+            background: #f8d7da;
+            border-left: 4px solid var(--danger-color);
+            padding: 15px;
+            color: #721c24;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th { background-color: var(--primary-color); color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+
+        /* Visual Defect Gallery (CSS Simulations) */
+        .graph-container {
+            border: 1px solid #ccc;
+            height: 150px;
+            position: relative;
+            background: #fff;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .graph-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            stroke: green;
+            stroke-width: 2;
+            fill: none;
+        }
+        
+        .bad-graph { stroke: red; }
+
+        .grid-lines {
+            background-image: linear-gradient(#e5e5e5 1px, transparent 1px), linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
+            background-size: 20px 20px;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+        }
+
+        /* Interactive Quiz */
+        .quiz-question {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #e9ecef;
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .options label:hover { background: #e2e6ea; }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover { background: #004494; }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .correct { background-color: #d4edda; color: #155724; }
+        .incorrect { background-color: #f8d7da; color: #721c24; }
+
+        /* Details/Summary for collapsible content */
+        details {
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        summary {
+            padding: 10px;
+            background: #f1f1f1;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .details-content { padding: 15px; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Curso Técnico de Metrología: Calidad Superficial</h1>
+    <p>Estándar Operativo IME-09 | Equipos Taylor Hobson | Normativa ISO 21920</p>
+</header>
+
+<div class="tabs">
+    <button class="tab-button active" onclick="openModule('mod1')">1. Fundamentos Teóricos</button>
+    <button class="tab-button" onclick="openModule('mod2')">2. Operativa Taylor Hobson</button>
+    <button class="tab-button" onclick="openModule('mod3')">3. Defectología y Evaluación</button>
+    <button class="tab-button" onclick="openModule('mod4')">4. Examen Final</button>
+</div>
+
+<div class="container">
+
+    <!-- MÓDULO 1: TEORÍA -->
+    <div id="mod1" class="module active">
+        <h2>Módulo 1: Fundamentos de Calidad Superficial</h2>
+        <p>El objetivo de este módulo es comprender que ninguna superficie fabricada es perfecta. Debemos aprender a separar la forma, la ondulación y la rugosidad para evaluar correctamente la calidad de nuestros rodamientos.</p>
+
+        <h3>1.1 Conceptos Básicos</h3>
+        <div class="tech-box">
+            <strong>Superficie Real vs. Ideal:</strong>
+            <ul>
+                <li><strong>Superficie Ideal:</strong> La definida en el plano (geométricamente perfecta).</li>
+                <li><strong>Superficie Real:</strong> La que obtenemos tras el mecanizado (contiene irregularidades).</li>
+                <li><strong>Perfil Efectivo:</strong> Lo que mide el palpador del equipo.</li>
+            </ul>
+        </div>
+
+        <h3>1.2 Componentes del Perfil (P, W, R)</h3>
+        <p>Una superficie mecanizada tiene una "huella digital" compuesta por tres capas. Es vital distinguirlas usando filtros:</p>
+        <table>
+            <tr>
+                <th>Perfil</th>
+                <th>Símbolo</th>
+                <th>Causa Principal</th>
+                <th>Definición</th>
+            </tr>
+            <tr>
+                <td><strong>Perfil Primario</strong></td>
+                <td><strong>P</strong></td>
+                <td>Proceso total</td>
+                <td>Perfil sin filtrar (datos brutos). Se usa para evaluar la geometría general (Pt).</td>
+            </tr>
+            <tr>
+                <td><strong>Ondulación</strong></td>
+                <td><strong>W</strong></td>
+                <td>Vibraciones máquina</td>
+                <td>Irregularidades de onda larga. Se filtran para ver la rugosidad pura.</td>
+            </tr>
+            <tr>
+                <td><strong>Rugosidad</strong></td>
+                <td><strong>R</strong></td>
+                <td>Muela/Herramienta</td>
+                <td>Irregularidades finas (huellas de corte). Es lo que llamamos "acabado superficial".</td>
+            </tr>
+        </table>
+
+        <h3>1.3 Parámetros Críticos (ISO 21920)</h3>
+        <details open>
+            <summary>Ra - Rugosidad Media Aritmética</summary>
+            <div class="details-content">
+                <p>Es el estándar mundial. Representa el promedio de todas las desviaciones (picos y valles) respecto a la línea media.</p>
+                <p>$$Ra = \frac{1}{l} \int_{0}^{l} |Z(x)| dx$$</p>
+                <p><strong>Limitación:</strong> No distingue entre un pico alto y un valle profundo, ni detecta defectos puntuales. Es "ciego" a rasguños aislados.</p>
+            </div>
+        </details>
+
+        <details>
+            <summary>Rz - Altura Máxima del Perfil</summary>
+            <div class="details-content">
+                <p>Suma de la altura del pico más alto y la profundidad del valle más bajo dentro de una longitud de muestreo.</p>
+                <p><strong>Importancia:</strong> Es más sensible que Ra a las marcas de mecanizado profundas. Fundamental para superficies de sellado o rodadura crítica.</p>
+            </div>
+        </details>
+
+        <details>
+            <summary>Rt / Pt - Altura Total</summary>
+            <div class="details-content">
+                <p>Distancia vertical entre el pico más alto y el valle más profundo en <strong>toda</strong> la longitud de evaluación.</p>
+                <p><strong>Uso Crítico:</strong> Se usa en la calibración del equipo para asegurar que la bola patrón no tiene daños o suciedad. (Límite < 0.25 µm).</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MÓDULO 2: OPERATIVA (IME-09) -->
+    <div id="mod2" class="module">
+        <h2>Módulo 2: Operativa de Medición (IME-09)</h2>
+        <div class="alert-box">
+            <strong>Importante:</strong> Este procedimiento es obligatorio al inicio de cada turno y tras cada cambio de útil/palpador.
+        </div>
+
+        <h3>2.1 Protocolo de Inicio de Turno (Checklist)</h3>
+        <div class="quiz-question">
+            <label><input type="checkbox"> 1. Limpiar la bola patrón con papel y alcohol.</label><br>
+            <label><input type="checkbox"> 2. Limpiar la punta del palpador con extremo cuidado.</label><br>
+            <label><input type="checkbox"> 3. Realizar ciclo de Calibración con la bola patrón.</label><br>
+            <div class="critical-box" style="margin-top:10px;">
+                VERIFICACIÓN CRÍTICA: El valor resultante <strong>Pt</strong> debe ser <strong>&le; 0.25 µm</strong>.
+                <br><small>Si es mayor, limpiar de nuevo y repetir. Si persiste, avisar a Mantenimiento/Calidad.</small>
+            </div>
+        </div>
+
+        <h3>2.2 Configuración del Equipo (Taylor Hobson Ultra)</h3>
+        <p>Para asegurar la fiabilidad, los parámetros de medición deben estar configurados exactamente así (según IME-09):</p>
+        
+        <table>
+            <tr>
+                <th>Parámetro</th>
+                <th>Valor Estándar</th>
+                <th>Nota</th>
+            </tr>
+            <tr>
+                <td><strong>Filtro</strong></td>
+                <td>Gauss</td>
+                <td>Estándar ISO</td>
+            </tr>
+            <tr>
+                <td><strong>Cut-off (Lc) PISTA</strong></td>
+                <td><strong>0.8 mm</strong></td>
+                <td>Para superficies de rodadura (Raceway)</td>
+            </tr>
+            <tr>
+                <td><strong>Cut-off (Lc) PESTAÑA</strong></td>
+                <td><strong>0.08 mm</strong></td>
+                <td>Para superficies más finas o cortas (Flange)</td>
+            </tr>
+            <tr>
+                <td><strong>Ancho de Banda</strong></td>
+                <td>300:1</td>
+                <td>Relación Lc/Ls</td>
+            </tr>
+            <tr>
+                <td><strong>Extensión de datos</strong></td>
+                <td>6 * Cut-off</td>
+                <td>Para asegurar 5 tramos de evaluación completos</td>
+            </tr>
+        </table>
+
+        <h3>2.3 Procedimiento de Medición de Pista</h3>
+        <ol>
+            <li><strong>Posicionamiento:</strong> Colocar la pieza apoyada en la cara ancha. Ajustar el ángulo si es cónica.</li>
+            <li><strong>Hacer Cero:</strong> Contactar el palpador y ajustar hasta que la lectura sea cercana a 0.</li>
+            <li><strong>Recorrido Total:</strong> Medir la longitud completa de la pista (de gárgaro a gárgaro).</li>
+            <li><strong>Análisis (Post-proceso):</strong> Una vez obtenido el perfil bruto, se deben recortar (excluir) las zonas de caída (gárgaros) para analizar solo la zona rectificada válida.</li>
+        </ol>
+    </div>
+
+    <!-- MÓDULO 3: DEFECTOLOGÍA -->
+    <div id="mod3" class="module">
+        <h2>Módulo 3: Evaluación y Defectología</h2>
+        <p>El inspector debe saber interpretar la gráfica del perfil, no solo leer el número Ra. A continuación se presentan los defectos típicos según el anexo IME-09.</p>
+
+        <!-- Defecto 1: Aserrado -->
+        <h3>3.1 Defecto: Perfil "Aserrado"</h3>
+        <p><strong>Síntoma:</strong> La gráfica muestra una alta frecuencia de picos y valles muy juntos, similar a los dientes de una sierra. Indica vibración en el proceso de rectificado o parámetros de corte incorrectos.</p>
+        <div class="graph-container">
+            <div class="grid-lines"></div>
+            <svg width="100%" height="100%" viewBox="0 0 400 150">
+                <path d="M10 75 L20 60 L30 90 L40 55 L50 95 L60 60 L70 85 L80 50 L90 90 L100 60 L110 85 L120 55 L130 95 L140 60 L150 85 L160 55 L170 90 L180 60 L190 85 L200 55 L210 95 L220 60 L230 85 L240 55 L250 90 L260 60 L270 85 L280 55 L290 95 L300 60 L310 85 L320 55 L330 90 L340 60 L350 85 L360 55 L370 95 L380 60 L390 75" fill="none" stroke="red" stroke-width="2" />
+            </svg>
+        </div>
+        <div class="critical-box">Acción: RECHAZAR. Revisar estado de muela o vibraciones de máquina.</div>
+
+        <!-- Defecto 2: Golpes / Marcas de Patín -->
+        <h3>3.2 Defecto: Golpes o Marcas</h3>
+        <p><strong>Síntoma:</strong> El perfil es generalmente bueno, pero presenta picos o valles abruptos y aislados que rompen la uniformidad.</p>
+        <div class="graph-container">
+            <div class="grid-lines"></div>
+            <svg width="100%" height="100%" viewBox="0 0 400 150">
+                <path d="M10 75 Q 100 70 180 75 L 185 20 L 190 75 Q 300 80 390 75" fill="none" stroke="red" stroke-width="2" />
+            </svg>
+        </div>
+        <div class="critical-box">Acción: RECHAZAR. Verificar manipulación de piezas o limpieza de los patines de la máquina.</div>
+
+        <!-- Defecto 3: Retalón -->
+        <h3>3.3 Defecto: Retalón (Extremos)</h3>
+        <p><strong>Síntoma:</strong> En los extremos de la pista (entrada o salida de la muela), el perfil se eleva o cae bruscamente antes de llegar al gárgaro.</p>
+        <div class="graph-container">
+            <div class="grid-lines"></div>
+            <svg width="100%" height="100%" viewBox="0 0 400 150">
+                <!-- Perfil plano que sube bruscamente al final -->
+                <path d="M20 100 L 300 100 L 320 40 L 340 140" fill="none" stroke="red" stroke-width="2" />
+            </svg>
+        </div>
+        <div class="alert-box">Criterio: Analizar si el retalón entra en la zona útil de contacto. Si afecta la geometría funcional, RECHAZAR.</div>
+
+        <!-- Defecto 4: Descentrado -->
+        <h3>3.4 Defecto: Descentrado</h3>
+        <p><strong>Síntoma:</strong> El perfil muestra una curvatura parabólica excesiva ("forma de banana") que no corresponde a la geometría de la pieza (logarítmica o recta). Indica que la pieza no estaba bien alineada respecto a la trayectoria del palpador.</p>
+        <div class="graph-container">
+            <div class="grid-lines"></div>
+            <svg width="100%" height="100%" viewBox="0 0 400 150">
+                <path d="M10 140 Q 200 -50 390 140" fill="none" stroke="orange" stroke-width="2" stroke-dasharray="5,5" />
+                <text x="150" y="130" fill="orange">Perfil muy curvado (Error setup)</text>
+            </svg>
+        </div>
+        <div class="alert-box">Acción: REPETIR MEDICIÓN. Limpiar apoyos y volver a centrar la pieza.</div>
+
+    </div>
+
+    <!-- MÓDULO 4: EXAMEN -->
+    <div id="mod4" class="module">
+        <h2>Examen de Certificación Metrológica</h2>
+        <p>Responda las siguientes preguntas para validar su comprensión.</p>
+
+        <form id="quizForm">
+            <!-- Pregunta 1 -->
+            <div class="quiz-question">
+                <p><strong>1. En la calibración diaria con bola patrón, ¿cuál es el criterio de aceptación?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> Ra < 0.05 µm</label>
+                    <label><input type="radio" name="q1" value="b"> Pt &le; 0.25 µm</label>
+                    <label><input type="radio" name="q1" value="c"> Rz < 1.0 µm</label>
+                </div>
+                <div id="fb1" class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="quiz-question">
+                <p><strong>2. ¿Qué valor de Cut-off (Lc) debemos usar para medir la PISTA (Raceway)?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> 0.08 mm</label>
+                    <label><input type="radio" name="q2" value="b"> 0.25 mm</label>
+                    <label><input type="radio" name="q2" value="c"> 0.8 mm</label>
+                </div>
+                <div id="fb2" class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="quiz-question">
+                <p><strong>3. Si observamos un perfil con forma de "sierra" (picos y valles muy frecuentes), ¿ante qué defecto estamos?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> Aserrado (Vibración)</label>
+                    <label><input type="radio" name="q3" value="b"> Descentrado</label>
+                    <label><input type="radio" name="q3" value="c"> Retalón</label>
+                </div>
+                <div id="fb3" class="feedback"></div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="quiz-question">
+                <p><strong>4. ¿Qué debemos hacer con los "gárgaros" (zonas de caída) al analizar el perfil en el software?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> Incluirlos en el cálculo de Ra para tener más datos.</label>
+                    <label><input type="radio" name="q4" value="b"> Recortarlos (excluirlos) y analizar solo la zona rectificada válida.</label>
+                </div>
+                <div id="fb4" class="feedback"></div>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="checkQuiz()">Enviar Respuestas</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    // Función para navegación por pestañas
+    function openModule(modId) {
+        // Ocultar todos los módulos
+        const modules = document.querySelectorAll('.module');
+        modules.forEach(mod => mod.classList.remove('active'));
+
+        // Desactivar botones
+        const buttons = document.querySelectorAll('.tab-button');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        // Activar el seleccionado
+        document.getElementById(modId).classList.add('active');
+        
+        // Encontrar el botón que llamó a esta función (un poco hacky pero simple)
+        const activeBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(modId));
+        if(activeBtn) activeBtn.classList.add('active');
+    }
+
+    // Función para corregir el examen
+    function checkQuiz() {
+        let score = 0;
+        
+        // Respuestas correctas
+        const answers = {
+            q1: 'b', // Pt < 0.25
+            q2: 'c', // 0.8 mm
+            q3: 'a', // Aserrado
+            q4: 'b'  // Recortarlos
+        };
+
+        // Lógica de validación
+        for (let q in answers) {
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            const feedbackDiv = document.getElementById('fb' + q.substr(1));
+            
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.className = 'feedback'; // reset classes
+
+            if (selected && selected.value === answers[q]) {
+                feedbackDiv.textContent = "¡Correcto!";
+                feedbackDiv.classList.add('correct');
+                score++;
+            } else {
+                feedbackDiv.textContent = "Incorrecto. Revise el módulo correspondiente.";
+                feedbackDiv.classList.add('incorrect');
+            }
+        }
+
+        if(score === 4) {
+            alert("¡Excelente! Has aprobado la certificación teórica de metrología.");
+        } else {
+            alert(`Has obtenido ${score}/4. Por favor repasa los conceptos erróneos.`);
+        }
+    }
+</script>
+
+</body>
+</html>
