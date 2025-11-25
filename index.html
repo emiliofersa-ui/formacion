@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formación Técnica: Metrología y Calidad Superficial</title>
+    <!-- Tailwind CSS para diseño rápido y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        .sidebar-link {
+            transition: all 0.3s ease;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: #e0e7ff; /* Indigo-100 */
+            color: #3730a3; /* Indigo-900 */
+            border-right: 4px solid #4f46e5; /* Indigo-600 */
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-option {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .quiz-option:hover {
+            background-color: #f9fafb;
+        }
+        .correct {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46;
+        }
+        .incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden">
+
+    <!-- Sidebar de Navegación -->
+    <aside class="w-64 bg-white shadow-lg flex flex-col z-10">
+        <div class="p-6 border-b border-gray-200">
+            <h1 class="text-2xl font-bold text-indigo-700"><i class="fas fa-ruler-combined mr-2"></i>Metrología</h1>
+            <p class="text-xs text-gray-500 mt-1">Formación Técnica Especializada</p>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul>
+                <li>
+                    <a href="#" onclick="showSection('intro')" class="sidebar-link active flex items-center px-6 py-3 text-gray-700">
+                        <i class="fas fa-home w-6"></i> Introducción
+                    </a>
+                </li>
+                <li class="mt-4 px-6 text-xs font-semibold text-gray-400 uppercase tracking-wider">Módulo 1</li>
+                <li>
+                    <a href="#" onclick="showSection('superficial-teoria')" class="sidebar-link flex items-center px-6 py-3 text-gray-700">
+                        <i class="fas fa-microscope w-6"></i> Teoría Rugosidad (Ra, Rz, Rt)
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('superficial-medicion')" class="sidebar-link flex items-center px-6 py-3 text-gray-700">
+                        <i class="fas fa-tasks w-6"></i> Aceptación y Medición
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('quiz-1')" class="sidebar-link flex items-center px-6 py-3 text-gray-700">
+                        <i class="fas fa-clipboard-check w-6"></i> Evaluación Módulo 1
+                    </a>
+                </li>
+
+                <li class="mt-4 px-6 text-xs font-semibold text-gray-400 uppercase tracking-wider">Módulo 2</li>
+                <li>
+                    <a href="#" onclick="showSection('formas-basicas')" class="sidebar-link flex items-center px-6 py-3 text-gray-700">
+                        <i class="fas fa-shapes w-6"></i> Formas Básicas
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('formas-armonicos')" class="sidebar-link flex items-center px-6 py-3 text-gray-700">
+                        <i class="fas fa-wave-square w-6"></i> Armónicos y Ovalidad
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showSection('quiz-2')" class="sidebar-link flex items-center px-6 py-3 text-gray-700">
+                        <i class="fas fa-clipboard-check w-6"></i> Evaluación Módulo 2
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-gray-200 text-center text-xs text-gray-500">
+            &copy; 2024 Formación Técnica
+        </div>
+    </aside>
+
+    <!-- Área de Contenido Principal -->
+    <main class="flex-1 overflow-y-auto bg-gray-50 p-8">
+        
+        <!-- SECCIÓN: INTRODUCCIÓN -->
+        <div id="intro" class="content-section active max-w-4xl mx-auto">
+            <div class="bg-white rounded-xl shadow-sm p-8 border-l-4 border-indigo-600">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Bienvenido al curso de Metrología</h2>
+                <p class="text-gray-600 mb-6 text-lg">
+                    Este programa de formación está diseñado para profundizar en dos pilares fundamentales de la fabricación de precisión y el control de calidad:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h3 class="font-bold text-blue-800 text-xl mb-2"><i class="fas fa-mountain mr-2"></i>Calidad Superficial</h3>
+                        <p class="text-blue-600">Entenderemos la micro-geometría: rugosidad, parámetros R (Ra, Rz, Rt), especialmente en procesos de rectificado, y cómo medirlos correctamente.</p>
+                    </div>
+                    <div class="bg-purple-50 p-6 rounded-lg">
+                        <h3 class="font-bold text-purple-800 text-xl mb-2"><i class="fas fa-circle-notch mr-2"></i>Formas Geométricas</h3>
+                        <p class="text-purple-600">Analizaremos la macro-geometría: redondez, cilindricidad, planitud y el análisis avanzado mediante armónicos y ovalidad.</p>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <button onclick="showSection('superficial-teoria')" class="bg-indigo-600 text-white px-6 py-3 rounded-full hover:bg-indigo-700 transition font-semibold shadow-md">
+                        Comenzar Formación <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: TEORÍA RUGOSIDAD -->
+        <div id="superficial-teoria" class="content-section max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Módulo 1: Teoría de Rugosidad</h2>
+            
+            <!-- Concepto Básico -->
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <h3 class="text-xl font-bold text-indigo-700 mb-3">¿Qué es la Calidad Superficial?</h3>
+                <p class="text-gray-700 mb-3">
+                    Una superficie perfecta es una abstracción matemática. En la realidad, tenemos:
+                </p>
+                <ul class="list-disc list-inside text-gray-600 ml-4 space-y-1">
+                    <li><strong>Textura Primaria (Rugosidad):</strong> Surcos o marcas dejadas por el mecanizado.</li>
+                    <li><strong>Textura Secundaria (Ondulación):</strong> Irregularidades de mayor longitud de onda.</li>
+                </ul>
+                <div class="mt-4 bg-yellow-50 p-3 rounded text-sm text-yellow-800 border border-yellow-200">
+                    <i class="fas fa-info-circle mr-1"></i> <strong>Nota:</strong> Para evaluar la rugosidad, aplicamos un <strong>filtro L</strong> al perfil primario para excluir la ondulación.
+                </div>
+            </div>
+
+            <!-- Parámetros -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <!-- Ra -->
+                <div class="bg-white rounded-lg shadow-sm p-5 border-t-4 border-blue-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-2xl font-bold text-gray-800">Ra</h3>
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Media Aritmética</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-3">Media aritmética de los valores absolutos de las ordenadas del perfil respecto a la línea media.</p>
+                    <div class="text-xs text-gray-500 bg-gray-100 p-2 rounded">
+                        <strong>Uso:</strong> El más utilizado globalmente. Típico en superficies rectificadas (0.10 - 1.6 μm).
+                    </div>
+                </div>
+
+                <!-- Rz -->
+                <div class="bg-white rounded-lg shadow-sm p-5 border-t-4 border-green-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-2xl font-bold text-gray-800">Rz</h3>
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Altura Máxima (Media)</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-3">Valor medio de la suma de la mayor altura de pico y mayor profundidad de valle de cada sección.</p>
+                    <div class="text-xs text-gray-500 bg-gray-100 p-2 rounded">
+                        <strong>Uso:</strong> Útil cuando Ra es igual en perfiles diferentes o en superficies periódicas.
+                    </div>
+                </div>
+
+                <!-- Rt -->
+                <div class="bg-white rounded-lg shadow-sm p-5 border-t-4 border-red-500">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-2xl font-bold text-gray-800">Rt</h3>
+                        <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Altura Total</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-3">Distancia vertical estricta entre el pico más alto y el valle más profundo en toda la longitud de evaluación.</p>
+                    <div class="text-xs text-gray-500 bg-gray-100 p-2 rounded">
+                        <strong>Uso:</strong> El más estricto. Informa sobre el máximo deterioro vertical.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rectificado -->
+            <div class="bg-indigo-50 rounded-lg p-6 flex items-start">
+                <i class="fas fa-cogs text-indigo-500 text-3xl mr-4 mt-1"></i>
+                <div>
+                    <h3 class="font-bold text-indigo-900 text-lg">Enfoque en Rectificado (Grinding)</h3>
+                    <p class="text-indigo-800 text-sm mt-1">
+                        Las superficies funcionales (pistas de rodamientos, soportes de árboles) requieren acabados finos para evitar fricción y calor.
+                        <br><strong>Rango esperado Ra:</strong> 0.10 μm a 1.6 μm.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-6 text-right">
+                 <button onclick="showSection('superficial-medicion')" class="text-indigo-600 font-semibold hover:text-indigo-800">Siguiente: Aceptación y Medición <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: MEDICIÓN Y ACEPTACIÓN -->
+        <div id="superficial-medicion" class="content-section max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Aceptación y Medición</h2>
+
+            <!-- Criterios de Aceptación -->
+            <div class="mb-8">
+                <h3 class="text-xl font-bold text-gray-700 mb-4"><i class="fas fa-check-double text-green-500 mr-2"></i>Criterios de Aceptación</h3>
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <table class="min-w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Criterio</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Tmax (Por defecto)</td>
+                                <td class="px-6 py-4 text-gray-600">Ningún valor medido puede exceder el límite. Se mide donde se esperan valores críticos.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">T16%</td>
+                                <td class="px-6 py-4 text-gray-600">Máximo el 16% de los valores pueden superar el límite.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Tmed</td>
+                                <td class="px-6 py-4 text-gray-600">La media de todos los valores debe cumplir con el límite.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Proceso de Medición -->
+            <div>
+                <h3 class="text-xl font-bold text-gray-700 mb-4"><i class="fas fa-ruler text-indigo-500 mr-2"></i>Medición (Taylor Hobson)</h3>
+                <div class="bg-white rounded-lg shadow-sm p-6 relative">
+                    <div class="absolute left-10 top-6 bottom-6 w-0.5 bg-gray-200"></div>
+                    
+                    <!-- Paso 1 -->
+                    <div class="relative flex items-start mb-6">
+                        <div class="bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold z-10 shrink-0">1</div>
+                        <div class="ml-6">
+                            <h4 class="font-bold text-gray-800">Calibración</h4>
+                            <p class="text-sm text-gray-600">Uso de bola patrón o estándar Ra/Rz. Corrección de errores de punta (Arcuate error).</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 2 -->
+                    <div class="relative flex items-start mb-6">
+                        <div class="bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold z-10 shrink-0">2</div>
+                        <div class="ml-6">
+                            <h4 class="font-bold text-gray-800">Trazado (Tracing)</h4>
+                            <p class="text-sm text-gray-600">El palpador recorre la superficie. En pistas de rodadura, debe capturar la totalidad de la pista.</p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div class="relative flex items-start mb-6">
+                        <div class="bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold z-10 shrink-0">3</div>
+                        <div class="ml-6">
+                            <h4 class="font-bold text-gray-800">Filtrado (Filtering)</h4>
+                            <p class="text-sm text-gray-600">Aplicación de <strong>Filtro Gaussiano</strong> (recomendado por fase corregida) para eliminar ondulación.</p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 4 -->
+                    <div class="relative flex items-start">
+                        <div class="bg-indigo-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold z-10 shrink-0">4</div>
+                        <div class="ml-6">
+                            <h4 class="font-bold text-gray-800">Ajustes (Cut-off)</h4>
+                            <p class="text-sm text-gray-600">Selección crítica del Cut-off ($\lambda c$ o $Lc$). <br>La longitud de evaluación suele ser 5 veces la longitud de sección ($5 \times Lc$).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="showSection('quiz-1')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg shadow font-bold transition">
+                    <i class="fas fa-pencil-alt mr-2"></i> Realizar Evaluación Módulo 1
+                </button>
+            </div>
+        </div>
+
+        <!-- QUIZ 1 -->
+        <div id="quiz-1" class="content-section max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Evaluación: Calidad Superficial</h2>
+            
+            <form id="quizForm1" onsubmit="return false;">
+                <!-- P1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-4">
+                    <p class="font-bold text-gray-800 mb-3">1. ¿Qué representa el parámetro Ra?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q1_1" value="wrong" class="mr-3"> La distancia entre el pico más alto y el valle más profundo.
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q1_1" value="correct" class="mr-3"> La media aritmética de los valores absolutos respecto a la línea media.
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q1_1" value="wrong" class="mr-3"> La rugosidad máxima en el 16% de la muestra.
+                        </label>
+                    </div>
+                    <div id="feedback-q1_1" class="hidden mt-2 text-sm p-2 rounded"></div>
+                </div>
+
+                <!-- P2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-4">
+                    <p class="font-bold text-gray-800 mb-3">2. ¿Cuál es el criterio de aceptación por defecto si no se especifica otro?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q1_2" value="wrong" class="mr-3"> T16% (Regla del 16%).
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q1_2" value="correct" class="mr-3"> Tmax (Máximo).
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q1_2" value="wrong" class="mr-3"> Tmed (Media).
+                        </label>
+                    </div>
+                    <div id="feedback-q1_2" class="hidden mt-2 text-sm p-2 rounded"></div>
+                </div>
+
+                <!-- P3 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                    <p class="font-bold text-gray-800 mb-3">3. En la medición, ¿qué filtro se recomienda generalmente para eliminar la ondulación?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q1_3" value="wrong" class="mr-3"> Filtro de Media Móvil.
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q1_3" value="wrong" class="mr-3"> Filtro 2RC.
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q1_3" value="correct" class="mr-3"> Filtro Gaussiano.
+                        </label>
+                    </div>
+                    <div id="feedback-q1_3" class="hidden mt-2 text-sm p-2 rounded"></div>
+                </div>
+
+                <div class="flex justify-between">
+                    <button onclick="resetQuiz('quizForm1')" class="text-gray-500 hover:text-gray-700">Reiniciar</button>
+                    <button onclick="checkQuiz('quizForm1')" class="bg-green-600 text-white px-6 py-2 rounded shadow hover:bg-green-700">Corregir Examen</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SECCIÓN: FORMAS BÁSICAS -->
+        <div id="formas-basicas" class="content-section max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Módulo 2: Formas Geométricas</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Redondez -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-purple-500">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xl font-bold text-gray-800">Redondez</h3>
+                        <span class="text-xs bg-gray-200 px-2 py-1 rounded">Elemento Simple</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">Todos los puntos de una sección transversal equidistantes a un centro común.</p>
+                    <p class="text-xs text-purple-700 font-semibold">Parámetro: RONt (Roundness Total)</p>
+                </div>
+
+                <!-- Cilindricidad -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-purple-500">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xl font-bold text-gray-800">Cilindricidad</h3>
+                        <span class="text-xs bg-gray-200 px-2 py-1 rounded">Elemento Simple (3D)</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">Combina forma axial, radial y paralelismo. Separación radial mínima de dos cilindros coaxiales.</p>
+                    <p class="text-xs text-purple-700 font-semibold">Parámetro: CYLt</p>
+                </div>
+
+                <!-- Planitud -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-purple-500">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xl font-bold text-gray-800">Planitud</h3>
+                        <span class="text-xs bg-gray-200 px-2 py-1 rounded">Elemento Simple</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">Máxima desviación pico a valle perpendicular a un plano de referencia (ej. Mínimos Cuadrados).</p>
+                    <p class="text-xs text-purple-700 font-semibold">Parámetro: FLTt</p>
+                </div>
+
+                <!-- Coaxialidad -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-orange-500">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xl font-bold text-gray-800">Coaxialidad</h3>
+                        <span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">Asociado (Situación)</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">Relación de un eje con otro. Diámetro de un cilindro coaxial con el eje datum que encierra el eje evaluado.</p>
+                </div>
+
+                <!-- Concentricidad -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-orange-500">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xl font-bold text-gray-800">Concentricidad</h3>
+                        <span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">Asociado (Situación)</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">Diámetro del círculo descrito por el centro del perfil cuando rota alrededor del punto datum.</p>
+                    <p class="text-xs font-bold mt-2 text-gray-800">Valor = 2 x Excentricidad (E)</p>
+                </div>
+
+                 <!-- Paralelismo -->
+                 <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-blue-400">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xl font-bold text-gray-800">Paralelismo</h3>
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Asociado (Orientación)</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">Mide el cono (taper) de un cilindro. Paralelismo de dos líneas de mínimos cuadrados en los lados verticales.</p>
+                </div>
+            </div>
+            <div class="mt-6 text-right">
+                <button onclick="showSection('formas-armonicos')" class="text-indigo-600 font-semibold hover:text-indigo-800">Siguiente: Armónicos <i class="fas fa-arrow-right"></i></button>
+           </div>
+        </div>
+
+        <!-- SECCIÓN: ARMÓNICOS Y OVALIDAD -->
+        <div id="formas-armonicos" class="content-section max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Armónicos y Análisis Avanzado</h2>
+
+            <div class="bg-gray-800 text-white p-8 rounded-lg mb-8 shadow-lg">
+                <h3 class="text-2xl font-bold mb-4"><i class="fas fa-wave-square text-green-400 mr-2"></i>Análisis Armónico (UPR)</h3>
+                <p class="mb-4 text-gray-300">
+                    Un perfil de redondez se puede descomponer en una serie de ondas sinusoidales sumadas. Estas se llaman <strong>UPR</strong> (Undulations Per Revolution).
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                    <div class="bg-gray-700 p-4 rounded">
+                        <h4 class="font-bold text-green-400">1er Armónico</h4>
+                        <p class="text-sm">Corresponde a la <strong>Excentricidad</strong> (error de centrado).</p>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded">
+                        <h4 class="font-bold text-green-400">2do Armónico (Ovalidad)</h4>
+                        <p class="text-sm">Representa la forma ovalada. Puede ser causado por la pieza o por un error de montaje (inclinación).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alabeo -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Alabeo Total (Total Run-Out)</h3>
+                <p class="text-gray-600">
+                    Es una combinación compleja. Se define como la diferencia radial entre dos cilindros concéntricos que encierran el cilindro bajo ensayo.
+                    <br><br>
+                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm font-semibold">Combina: Error de Forma + Concentricidad</span>
+                </p>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="showSection('quiz-2')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-lg shadow font-bold transition">
+                    <i class="fas fa-pencil-alt mr-2"></i> Realizar Evaluación Módulo 2
+                </button>
+            </div>
+        </div>
+
+        <!-- QUIZ 2 -->
+        <div id="quiz-2" class="content-section max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Evaluación: Formas Geométricas</h2>
+            
+            <form id="quizForm2" onsubmit="return false;">
+                <!-- P1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-4">
+                    <p class="font-bold text-gray-800 mb-3">1. ¿Qué parámetro se utiliza para evaluar la Redondez total?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q2_1" value="wrong" class="mr-3"> Ra.
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q2_1" value="correct" class="mr-3"> RONt.
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q2_1" value="wrong" class="mr-3"> UPR.
+                        </label>
+                    </div>
+                    <div id="feedback-q2_1" class="hidden mt-2 text-sm p-2 rounded"></div>
+                </div>
+
+                <!-- P2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-4">
+                    <p class="font-bold text-gray-800 mb-3">2. La "Ovalidad" corresponde técnicamente a:</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q2_2" value="wrong" class="mr-3"> El 1er Armónico (Excentricidad).
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q2_2" value="correct" class="mr-3"> El 2do Armónico (2 ondulaciones por revolución).
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q2_2" value="wrong" class="mr-3"> El error de planitud.
+                        </label>
+                    </div>
+                    <div id="feedback-q2_2" class="hidden mt-2 text-sm p-2 rounded"></div>
+                </div>
+
+                <!-- P3 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                    <p class="font-bold text-gray-800 mb-3">3. ¿Qué combina el Alabeo Total (Total Run-Out)?</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q2_3" value="correct" class="mr-3"> Error de Forma + Concentricidad.
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q2_3" value="wrong" class="mr-3"> Rugosidad + Ondulación.
+                        </label>
+                        <label class="flex items-center p-3 border rounded quiz-option">
+                            <input type="radio" name="q2_3" value="wrong" class="mr-3"> Rectitud + Planitud.
+                        </label>
+                    </div>
+                    <div id="feedback-q2_3" class="hidden mt-2 text-sm p-2 rounded"></div>
+                </div>
+
+                <div class="flex justify-between">
+                    <button onclick="resetQuiz('quizForm2')" class="text-gray-500 hover:text-gray-700">Reiniciar</button>
+                    <button onclick="checkQuiz('quizForm2')" class="bg-green-600 text-white px-6 py-2 rounded shadow hover:bg-green-700">Corregir Examen</button>
+                </div>
+            </form>
+        </div>
+
+    </main>
+
+    <script>
+        // Navegación
+        function showSection(id) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.content-section').forEach(el => el.classList.remove('active'));
+            // Mostrar la seleccionada
+            document.getElementById(id).classList.add('active');
+            
+            // Actualizar sidebar
+            document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+            // Encontrar el link que llama a esta función (aproximación simple)
+            const links = document.querySelectorAll('.sidebar-link');
+            links.forEach(link => {
+                if(link.getAttribute('onclick').includes(id)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Lógica de los Quiz
+        function checkQuiz(formId) {
+            const form = document.getElementById(formId);
+            const inputs = form.querySelectorAll('input[type="radio"]:checked');
+            let score = 0;
+            let total = 0;
+
+            // Limpiar estilos previos
+            form.querySelectorAll('.quiz-option').forEach(el => {
+                el.classList.remove('correct', 'incorrect');
+            });
+            form.querySelectorAll('[id^="feedback-"]').forEach(el => el.classList.add('hidden'));
+
+            // Validar
+            const questions = new Set();
+            form.querySelectorAll('input[type="radio"]').forEach(i => questions.add(i.name));
+            total = questions.size;
+
+            inputs.forEach(input => {
+                const parent = input.closest('label');
+                const feedbackDiv = document.getElementById('feedback-' + input.name);
+                
+                feedbackDiv.classList.remove('hidden');
+
+                if (input.value === 'correct') {
+                    parent.classList.add('correct');
+                    feedbackDiv.innerHTML = "<i class='fas fa-check-circle'></i> ¡Correcto!";
+                    feedbackDiv.className = "mt-2 text-sm p-2 rounded bg-green-100 text-green-800";
+                    score++;
+                } else {
+                    parent.classList.add('incorrect');
+                    feedbackDiv.innerHTML = "<i class='fas fa-times-circle'></i> Incorrecto. Revisa la teoría.";
+                    feedbackDiv.className = "mt-2 text-sm p-2 rounded bg-red-100 text-red-800";
+                }
+            });
+
+            if (inputs.length < total) {
+                alert("Por favor, responde todas las preguntas antes de corregir.");
+            } else if (score === total) {
+                alert(`¡Excelente! Has acertado ${score}/${total}. Puedes pasar al siguiente módulo.`);
+            }
+        }
+
+        function resetQuiz(formId) {
+            const form = document.getElementById(formId);
+            form.reset();
+            form.querySelectorAll('.quiz-option').forEach(el => {
+                el.classList.remove('correct', 'incorrect');
+            });
+            form.querySelectorAll('[id^="feedback-"]').forEach(el => el.classList.add('hidden'));
+        }
+    </script>
+</body>
+</html>
